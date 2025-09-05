@@ -1,0 +1,28 @@
+form Registration {
+  meta title = "Registration Form";
+  meta author = "IT23161610";
+
+  section PersonalInfo {
+    field FullName: text required;
+    field User_email: email required;
+    field Age: number min=18 max=99 required;
+    field Address: textarea rows=4 cols=40;
+  }
+
+  section AccountDetails {
+    field Username: text required;
+    field User_password: password required pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$";
+  }
+
+  section Preferences {
+    field Gender: radio options=["Male", "Female", "Other"] required;
+    field Interests: dropdown options=["Music", "Sports", "Art", "Technology", "Other"];
+    field Notification: checkbox default="true";
+    field ProfilePicture: file accept=".jpg,.png,.gif" required;
+  }
+
+  validate {
+    
+    if age < 18 error "You must be at least 18 years old";
+  }
+}
